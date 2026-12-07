@@ -124,4 +124,39 @@ public class MatrixMathematics {
 		return (transpose(cofactor(matrix)).multiplyByConstant(1.0/det));
 		
 		}	
+
+	/**
+	 * Determine the sign; i.e. even numbers have sign + and odds -
+	 * @param i
+	 * @return
+	 */
+	private static int changeSign(int i) {
+		if (i%2==0)
+			return 1;
+		return -1;
+	}
+	/**
+	 * Creates a submatrix excluding the given row and column
+	 * @param matrix
+	 * @param excluding_row
+	 * @param excluding_col
+	 * @return
+	 */
+	public static Matrix createSubMatrix(Matrix matrix, int excluding_row, int excluding_col) {
+		Matrix mat = new Matrix(matrix.getNrows()-1, matrix.getNcols()-1);
+		int r = -1;
+		for (int i=0;i<matrix.getNrows();i++) {
+			if (i==excluding_row)
+				continue;
+				r++;
+				int c = -1;
+			for (int j=0;j<matrix.getNcols();j++) {
+				if (j==excluding_col)
+					continue;
+				mat.setValueAt(r, ++c, matrix.getValueAt(i, j));
+			}
+		}
+		return mat;
+	}
+	
 }
